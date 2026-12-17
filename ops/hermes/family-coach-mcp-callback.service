@@ -1,0 +1,24 @@
+[Unit]
+Description=Family Health Coach authenticated MCP callback
+After=network.target family-health-coach.service
+[Service]
+Type=simple
+User=family-health-coach
+Group=family-health-coach
+EnvironmentFile=/etc/family-health-coach/hermes-callback.env
+Environment=COACH_BRIDGE_ROLE=callback
+Environment=COACH_BRIDGE_PORT=8444
+LoadCredential=coach-ca.pem:/etc/family-health-coach/hermes-pki/coach-ca.pem
+LoadCredential=callback-server.pem:/etc/family-health-coach/hermes-pki/callback-server.pem
+LoadCredential=callback-server.key:/etc/family-health-coach/hermes-pki/callback-server.key
+ExecStart=/usr/bin/python3 -B /opt/family-health-coach/bridge/coach_bridge.py
+Restart=on-failure
+RestartSec=4
+MemoryMax=128M
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+UMask=0077
+[Install]
+WantedBy=multi-user.target

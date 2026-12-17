@@ -1,0 +1,18 @@
+{
+  "values": [
+    {
+      "metric": "weight_kg",
+      "value": 75,
+      "unit": "kg",
+      "observedAt": "2027-01-05T07:05:00+01:00"
+    },
+    {
+      "metric": "fat_kg",
+      "value": 14.5,
+      "unit": "kg",
+      "observedAt": "2027-01-05T07:05:00+01:00",
+      "measuredAt": "2027-01-05T07:00:00+01:00",
+      "measurementId": "synthetic-weigh-in-001"
+    }
+  ]
+}

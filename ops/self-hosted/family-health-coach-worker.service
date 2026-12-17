@@ -1,0 +1,25 @@
+[Unit]
+Description=Family Health Coach Worker
+After=network.target docker.service family-health-coach.service
+Requires=docker.service
+
+[Service]
+Type=simple
+User=family-health-coach
+Group=family-health-coach
+WorkingDirectory=/opt/family-health-coach/current
+EnvironmentFile=/etc/family-health-coach/runtime.env
+Environment=NODE_ENV=production
+Environment=PATH=/opt/family-health-coach/node/bin:/usr/bin:/bin
+ExecStart=/opt/family-health-coach/node/bin/node --import tsx src/worker/index.ts
+Restart=on-failure
+RestartSec=5
+MemoryMax=250M
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

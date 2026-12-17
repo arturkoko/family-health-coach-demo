@@ -1,0 +1,39 @@
+name: Synthetischer Prototyp
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: coach
+          POSTGRES_PASSWORD: coach
+          POSTGRES_DB: health_data
+        ports: ['55432:5432']
+        options: --health-cmd "pg_isready -U coach -d health_data" --health-interval 2s --health-timeout 3s --health-retries 20
+    env:
+      COACH_MODE: demo
+      DATABASE_URL: postgresql://coach:coach@127.0.0.1:55432/health_data
+      BETTER_AUTH_SECRET: synthetic-ci-secret-at-least-32-characters
+      DEMO_EMAIL: haushalt@example.invalid
+      DEMO_PASSWORD: local-demo-password-only
+      DEMO_NOW: 2027-01-05T16:00:00+01:00
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run db:migrate
+      - run: npm run db:seed:demo
+      - run: npm run check
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run test:e2e

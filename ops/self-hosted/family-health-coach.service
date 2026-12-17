@@ -1,0 +1,25 @@
+[Unit]
+Description=Family Health Coach Web
+After=network.target docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+User=family-health-coach
+Group=family-health-coach
+WorkingDirectory=/opt/family-health-coach/current
+EnvironmentFile=/etc/family-health-coach/runtime.env
+Environment=NODE_ENV=production
+Environment=PATH=/opt/family-health-coach/node/bin:/usr/bin:/bin
+ExecStart=/opt/family-health-coach/node/bin/node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3300
+Restart=on-failure
+RestartSec=5
+MemoryMax=500M
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,26 @@
+[Unit]
+Description=Family Health Coach Hermes API router
+After=network.target
+[Service]
+Type=simple
+User=family-coach-router
+Group=family-coach-router
+EnvironmentFile=/etc/family-health-coach-hermes/router.env
+Environment=COACH_BRIDGE_ROLE=router
+Environment=COACH_BRIDGE_BIND=127.0.0.1
+Environment=COACH_BRIDGE_PORT=8650
+LoadCredential=coach-ca.pem:/etc/family-health-coach-hermes/coach-ca.pem
+LoadCredential=router-client.pem:/etc/family-health-coach-hermes/router-client.pem
+LoadCredential=router-client.key:/etc/family-health-coach-hermes/router-client.key
+LoadCredential=openrouter.key:/etc/family-health-coach-hermes/openrouter.key
+ExecStart=/usr/bin/python3 -B /opt/family-coach-hermes/coach_bridge.py
+Restart=on-failure
+RestartSec=4
+MemoryMax=128M
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+UMask=0077
+[Install]
+WantedBy=multi-user.target
